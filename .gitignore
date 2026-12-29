@@ -1,0 +1,5 @@
+node_modules/
+.chrome-tmp/
+.idea/
+.DS_Store
+Thumbs.db

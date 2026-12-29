@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{{FAMILY_NAME}} — small seal script-inspired English typeface</title>
+  <style>
+    @font-face {
+      font-family: "FJ Font";
+      src: url("fj-font.woff") format("woff");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --bg: #1a1918;
+      --ink: #f3eee2;
+      --ink-soft: #c7beae;
+      --muted: #9b9384;
+      --accent: #ffb13b;
+      --line: rgba(243, 238, 226, 0.14);
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+      --display: "FJ Font", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 520px at 12% -8%, rgba(255, 177, 59, 0.11), transparent 65%),
+        radial-gradient(760px 480px at 100% 22%, rgba(255, 255, 255, 0.035), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 72%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 72%);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .wrap {
+      width: min(1240px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .type {
+      font-family: var(--display);
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: 0;
+    }
+
+    /* ---------- hero ---------- */
+
+    .hero {
+      padding-top: 30px;
+    }
+
+    .topline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.17em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+    }
+
+    .eyebrow i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+    }
+
+    .title {
+      margin: 3.3rem 0 0;
+      color: var(--ink);
+      font-size: clamp(3.8rem, 13vw, 10rem);
+      font-weight: 650;
+      letter-spacing: -0.06em;
+      line-height: 0.86;
+    }
+
+    .hero-letters {
+      margin: 2.3rem 0 0 0.04em;
+      color: var(--ink);
+      font-size: clamp(3.6rem, 12vw, 9.4rem);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .tagline {
+      margin: 1.7rem 0 0;
+      color: var(--ink-soft);
+      font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.4;
+    }
+
+    .lead {
+      max-width: 68ch;
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.85;
+    }
+
+    .lead strong {
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 2.8rem 0 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .facts > div {
+      padding: 1rem 1.2rem 1.1rem;
+      border-left: 1px solid var(--line);
+    }
+
+    .facts > div:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .facts dt {
+      margin: 0 0 0.45rem;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .facts dd {
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    /* ---------- sections ---------- */
+
+    .section {
+      padding-top: clamp(4rem, 8vw, 6.2rem);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 1.45rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    /* ---------- character set ---------- */
+
+    .case-block + .case-block {
+      margin-top: 2.6rem;
+    }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 24px;
+      margin-bottom: 0.9rem;
+    }
+
+    .case-meta h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .case-meta span {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      line-height: 1.5;
+    }
+
+    .glyph-grid {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      border-radius: 3px;
+    }
+
+    .glyph {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1.08;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.014);
+      color: var(--ink);
+    }
+
+    .glyph.is-empty {
+      background: rgba(255, 255, 255, 0.004);
+    }
+
+    .glyph-index {
+      position: absolute;
+      top: 0.62rem;
+      left: 0.7rem;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .glyph.is-authored .glyph-index {
+      color: var(--accent);
+    }
+
+    .glyph-letter {
+      font-size: clamp(2.5rem, 5.6vw, 5rem);
+      line-height: 1;
+      transform: translateY(0.035em);
+    }
+
+    .grid-caption {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.75;
+    }
+
+    /* ---------- notes ---------- */
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--line);
+      gap: 1px;
+    }
+
+    .flow-card {
+      min-height: 245px;
+      padding: clamp(1.35rem, 2.7vw, 2.15rem);
+      background: linear-gradient(160deg, #22201d, #1d1c1a);
+    }
+
+    .step {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      line-height: 1.4;
+    }
+
+    .flow-card h3 {
+      margin: 2rem 0 0.8rem;
+      font-size: 1.06rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.45;
+    }
+
+    .flow-card p {
+      margin: 0;
+      color: #b5ad9e;
+      font-size: 0.9rem;
+      line-height: 1.85;
+    }
+
+    .flow-card code {
+      padding: 0.14em 0.36em;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.065);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.83em;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    /* ---------- footer ---------- */
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 28px;
+      margin-top: clamp(4rem, 8vw, 6.5rem);
+      padding: 1.9rem 0 2.8rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+    }
+
+    .footer a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+    }
+
+    /* ---------- responsive ---------- */
+
+    @media (max-width: 1000px) {
+      .glyph-grid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-card {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .wrap {
+        width: min(100% - 32px, 1240px);
+      }
+
+      .hero {
+        padding-top: 22px;
+      }
+
+      .topline {
+        display: block;
+      }
+
+      .topline > span {
+        display: block;
+      }
+
+      .topline > span + span {
+        margin-top: 0.55rem;
+      }
+
+      .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .facts > div {
+        padding: 0.9rem 0.8rem 1rem;
+      }
+
+      .facts > div:nth-child(odd) {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .facts > div:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-note {
+        margin-top: 0.7rem;
+        text-align: left;
+      }
+
+      .glyph-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero wrap">
+      <div class="topline">
+        <span class="eyebrow"><i aria-hidden="true"></i>work in progress / {{AUTHORED_COUNT}} of {{TOTAL_COUNT}}</span>
+        <span>regular / version {{VERSION}}</span>
+      </div>
+
+      <h1 class="title">{{FAMILY_NAME}}</h1>
+      <p class="hero-letters type" aria-label="Authored letters">{{AUTHORED_HERO}}</p>
+      <p class="tagline">A small seal script–inspired English typeface.</p>
+      <p class="lead">
+        <strong>Uppercase and lowercase are separate characters.</strong>
+        The font currently contains {{AUTHORED_COUNT}} of {{TOTAL_COUNT}} letterforms:
+        {{AUTHORED_LIST}}. Uppercase: {{UPPERCASE_AUTHORED_COUNT}} / 26 drawn; lowercase:
+        {{LOWERCASE_AUTHORED_COUNT}} / 26 drawn. Empty slots have no glyph and no substitute.
+      </p>
+
+      <dl class="facts">
+        <div>
+          <dt>uppercase drawn</dt>
+          <dd>{{UPPERCASE_AUTHORED_COUNT}} / 26</dd>
+        </div>
+        <div>
+          <dt>lowercase drawn</dt>
+          <dd>{{LOWERCASE_AUTHORED_COUNT}} / 26</dd>
+        </div>
+        <div>
+          <dt>outlines</dt>
+          <dd>CFF · OTF + WOFF</dd>
+        </div>
+        <div>
+          <dt>license</dt>
+          <dd>Apache-2.0</dd>
+        </div>
+      </dl>
+    </header>
+
+    <main>
+      <section class="wrap section" id="character-set">
+        <div class="section-head">
+          <h2>character set</h2>
+          <span class="section-note">uppercase + lowercase / {{AUTHORED_COUNT}} of {{TOTAL_COUNT}} drawn</span>
+        </div>
+        {{CASE_SECTIONS}}
+        <p class="grid-caption">
+          Empty cells mark characters without an SVG master. Uppercase files use upper-A.svg–upper-Z.svg; lowercase files use lower-a.svg–lower-z.svg.
+        </p>
+      </section>
+
+      <section class="wrap section" id="how-it-works">
+        <div class="section-head">
+          <h2>how it works</h2>
+          <span class="section-note">SVG → JavaScript → OpenType</span>
+        </div>
+        <div class="flow-grid">
+          <article class="flow-card">
+            <span class="step">01 / SOURCE</span>
+            <h3>Case-sensitive masters</h3>
+            <p>
+              Uppercase <code>upper-A.svg–upper-Z.svg</code> and lowercase <code>lower-a.svg–lower-z.svg</code> are
+              separate inputs. Current masters: {{AUTHORED_LIST}}.
+            </p>
+          </article>
+          <article class="flow-card">
+            <span class="step">02 / BUILD</span>
+            <h3>Missing forms stay empty</h3>
+            <p>
+              <code>pnpm build</code> compiles the available masters and lists missing uppercase
+              and lowercase forms separately. It never adds glyphs.
+            </p>
+          </article>
+          <article class="flow-card">
+            <span class="step">03 / CHECK + PREVIEW</span>
+            <h3>No hidden substitutes</h3>
+            <p>
+              <code>pnpm check</code> confirms that missing characters are not mapped. This
+              specimen is drawn from the compiled font itself.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <span>{{FAMILY_NAME}} / small seal script-inspired English typeface / version {{VERSION}} / Apache-2.0</span>
+      <span class="footer-links">
+        <a href="../README.md">README</a>
+        <a href="../README.zh-CN.md">中文 README</a>
+        <a href="specimen.svg">specimen SVG</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <title>Reference guides</title>
+  <rect width="64" height="64" fill="#3f3f3f"/>
+  <g id="reference-guides"
+     fill="none" stroke="#8a8a8a" stroke-width="0.5" stroke-linecap="butt" stroke-dasharray="2 3"
+  >
+    <line x1="0" y1="8" x2="64" y2="8"/>
+    <line x1="0" y1="32" x2="64" y2="32"/>
+    <line x1="0" y1="62" x2="64" y2="62" stroke-opacity="0.85"/>
+    <line x1="0" y1="56" x2="64" y2="56" stroke="#d5aa52" stroke-width="0.65"/>
+  </g>
+</svg>
